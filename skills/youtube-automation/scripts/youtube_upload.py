@@ -87,6 +87,10 @@ def main():
     if not items:
         raise RuntimeError(f"Upload returned {video_id}, but verification read-back failed.")
     item = items[0]
+    if thumbnail:
+        thumb_path = Path(thumbnail).expanduser()
+        youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(thumb_path))).execute()
+        print("Thumbnail uploaded.")
     print("\nUPLOAD VERIFIED")
     print("Video ID:", video_id)
     print("URL:", f"https://www.youtube.com/watch?v={video_id}")
