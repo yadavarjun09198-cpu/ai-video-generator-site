@@ -13,7 +13,7 @@ Install Python 3.10+ and open Command Prompt in this scripts folder:
 
 ```bat
 py -m venv .venv
-.venv\\Scripts\\activate
+.venv\Scripts\activate
 py -m pip install -r requirements.txt
 ```
 
