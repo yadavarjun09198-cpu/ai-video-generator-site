@@ -8,3 +8,8 @@ dist-ssr/
 .DS_Store
 .vscode/
 .idea/
+
+# YouTube OAuth credentials and local configuration
+client_secret.json
+token.json
+.env
