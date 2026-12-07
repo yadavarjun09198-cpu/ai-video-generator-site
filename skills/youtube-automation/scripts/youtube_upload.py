@@ -40,11 +40,16 @@ def main():
     if not video.is_file():
         raise FileNotFoundError(f"Video not found: {video}")
     title = os.environ["TITLE"].strip()
+    if not title:
+        raise ValueError("TITLE cannot be empty")
     description = os.getenv("DESCRIPTION", "")
     tags = [x.strip() for x in os.getenv("TAGS", "").split(",") if x.strip()]
     category = os.getenv("CATEGORY_ID", "22")
     privacy = os.getenv("PRIVACY_STATUS", "private").lower()
     kids = os.getenv("MADE_FOR_KIDS", "").lower()
+    thumbnail = os.getenv("THUMBNAIL_FILE", "").strip()
+    if thumbnail and not Path(thumbnail).expanduser().is_file():
+        raise FileNotFoundError(f"Thumbnail not found: {thumbnail}")
     if privacy not in {"private", "unlisted", "public"}:
         raise ValueError("PRIVACY_STATUS must be private, unlisted, or public")
     if kids not in {"true", "false"}:
@@ -61,6 +66,7 @@ def main():
     print("Description:", description)
     print("Tags:", tags)
     print("Category:", category, "| Privacy:", privacy, "| Made for kids:", kids)
+    print("Thumbnail:", str(Path(thumbnail).expanduser()) if thumbnail else "Not set")
     if input('Type UPLOAD to start the real upload: ').strip() != "UPLOAD":
         print("Cancelled. No upload started.")
         return
