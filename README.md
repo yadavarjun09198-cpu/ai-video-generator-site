@@ -1,6 +1,10 @@
 # ai-video-generator-site
 AI video generator landing page and demo website
 
+## Unified Skills Hub
+
+Open **Skills Hub** in the main navigation to search and browse the installed skill catalogue, with filters for video/story, image/design, audio/voice, coding/GitHub, automation, documents/research, and other tools. The catalogue is for discovery only: external plugin execution still requires a separately configured and authorized integration. See [Skills Hub documentation](docs/skills-hub.md).
+
 ## Naglok 30-minute storyboard studio
 
 Open the **Naglok** link in the app to edit a Hindi mythology production plan containing 180 scenes of 10 seconds each (30:00 total), in 16:9 format. Each scene includes Hindi narration, a cinematic 3D visual prompt, character motion, camera motion, and background motion.

@@ -3,6 +3,7 @@ import VideoStudio from './VideoStudio.jsx';
 import NaglokStudio from './NaglokStudio.jsx';
 import EarnCredits from './EarnCredits.jsx';
 import ToolsLibrary from './ToolsLibrary.jsx';
+import SkillsHub from './SkillsHub.jsx';
 import './tools-library.css';
 import AdPlacements from './AdPlacements.jsx';
 
@@ -34,6 +35,7 @@ export default function App() {
           <a href="#ai-video-studio">✿ AI Tools</a>
           <a href="#naglok-studio">🐍 Naglok</a>
           <a href="#about">▣ About</a>
+          <a href="#skills-hub">✧ Skills Hub</a>
           <a href="#tools-library">✧ Tools Library</a>
           <a href="#earn-credits">◉ Earn Credits</a>
         </nav>
@@ -68,6 +70,7 @@ export default function App() {
         <VideoStudio initialMode={selected === 'text' ? 'image' : selected}/>
         <AdPlacements format="native"/>
         <NaglokStudio/>
+        <SkillsHub/>
         <ToolsLibrary/>
         <EarnCredits/>
       </main>
