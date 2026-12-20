@@ -26,6 +26,8 @@ export default function NaglokStudio() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [providerConfigured, setProviderConfigured] = useState(null);
+  const [accessControlConfigured, setAccessControlConfigured] = useState(false);
+  const [renderAccessToken, setRenderAccessToken] = useState('');
   const [providerStatusError, setProviderStatusError] = useState('');
   const [renderJob, setRenderJob] = useState(null);
   const [renderSubmitting, setRenderSubmitting] = useState(false);
@@ -52,6 +54,7 @@ export default function NaglokStudio() {
       .then((data) => {
         if (!active) return;
         setProviderConfigured(Boolean(data.configured));
+        setAccessControlConfigured(Boolean(data.accessControlConfigured));
         setProviderStatusError('');
       })
       .catch(() => {
@@ -67,7 +70,7 @@ export default function NaglokStudio() {
     let active = true;
     const pollStatus = async () => {
       try {
-        const response = await fetch(`/api/render-jobs/${encodeURIComponent(renderJob.id)}`);
+        const response = await fetch(`/api/render-jobs/${encodeURIComponent(renderJob.id)}`, { headers: { authorization: `Bearer ${renderAccessToken}` } });
         if (!response.ok) throw new Error('Render status नहीं मिल पाया।');
         const data = await response.json();
         if (active && data.job) setRenderJob(data.job);
@@ -80,7 +83,7 @@ export default function NaglokStudio() {
       active = false;
       window.clearInterval(timer);
     };
-  }, [renderJob?.id, renderJob?.status]);
+  }, [renderJob?.id, renderJob?.status, renderAccessToken]);
 
   function updateSelected(field, value) {
     setScenes((current) => current.map((scene) => scene.id === selectedId ? { ...scene, [field]: value } : scene));
@@ -101,7 +104,7 @@ export default function NaglokStudio() {
     try {
       const response = await fetch('/api/render-jobs', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${renderAccessToken}` },
         body: JSON.stringify(buildNaglokProject(scenes)),
       });
       const data = await response.json();
@@ -119,9 +122,11 @@ export default function NaglokStudio() {
 
   const providerLabel = providerConfigured === null
     ? 'जाँच हो रही है…'
-    : providerConfigured
-      ? 'Provider connected'
-      : 'Provider configured नहीं है';
+    : !providerConfigured
+      ? 'Provider configured नहीं है'
+      : accessControlConfigured
+        ? 'Provider connected'
+        : 'Server access token missing';
 
   const statusLabel = {
     queued: 'कतार में',
@@ -163,7 +168,9 @@ export default function NaglokStudio() {
           </div>
           {providerStatusError && <p className="naglok-render-note" role="status">{providerStatusError}</p>}
           {!providerStatusError && providerConfigured === false && <p className="naglok-render-note">Backend तैयार है, लेकिन अभी कोई वास्तविक AI video provider adapter या API credentials configured नहीं हैं। इसलिए अभी MP4 नहीं बनेगा।</p>}
-          <button type="button" className="naglok-render-button" onClick={startRender} disabled={providerConfigured !== true || renderSubmitting}>
+          {!providerStatusError && providerConfigured && !accessControlConfigured && <p className="naglok-render-note">Provider चालू करने से पहले server पर NAGLOK_RENDER_ACCESS_TOKEN सेट करना ज़रूरी है।</p>}
+          {providerConfigured && accessControlConfigured && <label className="naglok-token-field">Render access token<input type="password" autoComplete="off" value={renderAccessToken} onChange={(event) => setRenderAccessToken(event.target.value)} placeholder="Server access token डालें" /></label>}
+          <button type="button" className="naglok-render-button" onClick={startRender} disabled={providerConfigured !== true || !accessControlConfigured || !renderAccessToken.trim() || renderSubmitting}>
             {renderSubmitting ? 'Request भेजी जा रही है…' : 'Start 30-minute render'}
           </button>
           {renderError && <p className="naglok-render-error" role="alert">{renderError}</p>}
