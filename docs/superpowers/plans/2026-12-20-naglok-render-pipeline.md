@@ -13,6 +13,7 @@
 ## Global Constraints
 - Provider secrets stay server-side and are never exposed through client-side environment variables.
 - No provider configured means the API must return provider_not_configured.
+- A configured provider must also have a server-side NAGLOK_RENDER_ACCESS_TOKEN; render submission and status polling require its Bearer token.
 - No fake MP4, clip URL, or completed job may be shown.
 - Keep current storyboard editing and JSON/CSV exports working.
 - Heavy video rendering must be remote, not on the user's low-memory PC.
