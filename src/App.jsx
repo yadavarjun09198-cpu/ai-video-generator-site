@@ -19,12 +19,12 @@ export default function App() {
   const [selected,setSelected] = useState('image');
   const [notice,setNotice] = useState('');
   function openMode(mode) {
-    setSelected(mode);
-    if(mode==='text'){
-      setNotice('Text-to-video generation is not connected yet. A compatible GPU model and API are required.');
+    if (mode === 'text') {
+      setNotice('Text-to-video is not available yet. Choose Image, Video or Sound to open a supported workflow.');
       document.getElementById('ai-video-studio')?.scrollIntoView({behavior:'smooth',block:'start'});
       return;
     }
+    setSelected(mode);
     setNotice('');
     document.getElementById('ai-video-studio')?.scrollIntoView({behavior:'smooth',block:'start'});
   }
