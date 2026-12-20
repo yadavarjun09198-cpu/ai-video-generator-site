@@ -9,7 +9,7 @@ Use chapter filters and search to review scenes, edit the narration/prompts, and
 
 ## Naglok render API foundation
 
-The project now includes a same-origin Node API and a provider adapter contract. Start it locally in two terminals:
+The project now includes a same-origin Node API and a provider adapter contract. Vite and the local API bind to 127.0.0.1 by default; do not expose the development server to an untrusted network. Start it locally in two terminals:
 
 1. Run `npm install`.
 2. Terminal 1: `npm run server` (starts the API on port 8787).
