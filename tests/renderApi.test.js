@@ -41,7 +41,7 @@ test('submits a valid project and returns the real provider job state', async ()
     const { job } = await response.json();
     assert.equal(job.status, 'queued');
     assert.equal(job.providerJobId, undefined);
-    const statusResponse = await fetch(`${base}/api/render-jobs/${job.id}`);
+    const statusResponse = await fetch(`${base}/api/render-jobs/${job.id}`, { headers: { authorization: 'Bearer test-secret' } });
     assert.equal(statusResponse.status, 200);
     assert.equal((await statusResponse.json()).job.status, 'processing');
   });
