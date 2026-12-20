@@ -19,12 +19,12 @@ export default function App() {
   const [selected,setSelected] = useState('image');
   const [notice,setNotice] = useState('');
   function openMode(mode) {
-    setSelected(mode);
-    if(mode==='text'){
-      setNotice('Text-to-video generation is not connected yet. A compatible GPU model and API are required.');
+    if (mode === 'text') {
+      setNotice('Text-to-video is not available yet. Choose Image, Video or Sound to open a supported workflow.');
       document.getElementById('ai-video-studio')?.scrollIntoView({behavior:'smooth',block:'start'});
       return;
     }
+    setSelected(mode);
     setNotice('');
     document.getElementById('ai-video-studio')?.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -75,7 +75,7 @@ export default function App() {
                 <div className="home-art-figure">✦</div>
                 <div className="home-art-scene-caption"><small>YOUR NEXT MASTERPIECE</small><strong>Beyond imagination.</strong></div>
               </div>
-              <div className="home-art-bottom"><span><i /> CINEMATIC MODE</span><span>16:9 <b>·</b> UHD READY</span></div>
+              <div className="home-art-bottom"><span><i /> CINEMATIC MODE</span><span>16:9 <b>·</b> PREVIEW ONLY</span></div>
             </div>
             <div className="home-float-card home-float-top"><span>✧</span><div><strong>One creative space</strong><small>Ideas to production</small></div></div>
             <div className="home-float-card home-float-bottom"><span>◈</span><div><strong>Make it yours</strong><small>Explore your workflow</small></div></div>
