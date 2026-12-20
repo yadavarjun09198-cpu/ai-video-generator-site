@@ -36,7 +36,7 @@ test('rejects an invalid project before calling the provider', async () => {
 test('submits a valid project and returns the real provider job state', async () => {
   const provider = { isConfigured: () => true, async submit(project) { assert.equal(project.scenes.length, 180); return { providerJobId: 'provider-123' }; }, async getStatus(id) { assert.equal(id, 'provider-123'); return { status: 'processing' }; } };
   await withServer(provider, async (base) => {
-    const response = await fetch(`${base}/api/render-jobs`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(validProject()) });
+    const response = await fetch(`${base}/api/render-jobs`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer test-secret' }, body: JSON.stringify(validProject()) });
     assert.equal(response.status, 202);
     const { job } = await response.json();
     assert.equal(job.status, 'queued');
