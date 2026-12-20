@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { createRenderJob, validateNaglokRenderRequest } from '../src/renderJob.js';
 
 const MAX_BODY_BYTES = 5 * 1024 * 1024;
@@ -29,7 +30,7 @@ async function readJson(request) {
   }
 }
 
-export function createRenderApi({ provider, jobs = new Map() }) {
+export function createRenderApi({ provider, jobs = new Map(), accessToken = process.env.NAGLOK_RENDER_ACCESS_TOKEN }) {
   if (!provider || typeof provider.isConfigured !== 'function' || typeof provider.submit !== 'function' || typeof provider.getStatus !== 'function') {
     throw new TypeError('A render provider adapter is required.');
   }
@@ -37,7 +38,10 @@ export function createRenderApi({ provider, jobs = new Map() }) {
   return async function renderApi(request, response) {
     const url = new URL(request.url, 'http://localhost');
     if (request.method === 'GET' && url.pathname === '/api/render-provider/status') {
-      return sendJson(response, 200, { configured: Boolean(provider.isConfigured()) });
+      return sendJson(response, 200, {
+        configured: Boolean(provider.isConfigured()),
+        accessControlConfigured: Boolean(accessToken),
+      });
     }
 
     if (request.method === 'POST' && url.pathname === '/api/render-jobs') {
@@ -57,6 +61,15 @@ export function createRenderApi({ provider, jobs = new Map() }) {
           message: 'No video-rendering provider is configured on the server. No render job was created.',
         });
       }
+      if (!accessToken) {
+        return sendJson(response, 503, {
+          error: 'access_control_not_configured',
+          message: 'A server-side Naglok render access token must be configured before rendering can be enabled.',
+        });
+      }
+      if (!hasValidAccessToken(request, accessToken)) {
+        return sendJson(response, 401, { error: 'unauthorized', message: 'Enter the valid Naglok render access token.' });
+      }
       try {
         const submission = await provider.submit(project);
         if (!submission || typeof submission.providerJobId !== 'string' || !submission.providerJobId) {
@@ -75,6 +88,8 @@ export function createRenderApi({ provider, jobs = new Map() }) {
 
     const match = url.pathname.match(/^\/api\/render-jobs\/([^/]+)$/);
     if (request.method === 'GET' && match) {
+      if (!accessToken) return sendJson(response, 503, { error: 'access_control_not_configured' });
+      if (!hasValidAccessToken(request, accessToken)) return sendJson(response, 401, { error: 'unauthorized' });
       const job = jobs.get(decodeURIComponent(match[1]));
       if (!job) return sendJson(response, 404, { error: 'job_not_found' });
       try {
@@ -100,4 +115,12 @@ export function createRenderApi({ provider, jobs = new Map() }) {
 function publicJob(job) {
   const { providerJobId, ...safeJob } = job;
   return safeJob;
+}
+
+function hasValidAccessToken(request, expectedToken) {
+  const authorization = request.headers.authorization || '';
+  const suppliedToken = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
+  const expected = Buffer.from(expectedToken, 'utf8');
+  const supplied = Buffer.from(suppliedToken, 'utf8');
+  return expected.length > 0 && supplied.length === expected.length && timingSafeEqual(expected, supplied);
 }
