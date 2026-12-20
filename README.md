@@ -16,7 +16,7 @@ The project now includes a same-origin Node API and a provider adapter contract.
 3. Terminal 2: `npm run dev` (starts Vite on port 3000 and proxies `/api` to the API).
 4. Open the local Vite URL and visit the Naglok section.
 
-The API validates the 180-scene project and exposes provider readiness and render-job status endpoints. Provider secrets must remain on the server and must never be placed in client-side environment variables or browser storage.
+The API validates the 180-scene project and exposes provider readiness and render-job status endpoints. Before a provider can be enabled, set a strong server-only NAGLOK_RENDER_ACCESS_TOKEN. The UI asks for that access token at render time and keeps it in memory only; provider API secrets must remain on the server and must never be placed in client-side environment variables or browser storage.
 
 **Important:** the production default is deliberately an unavailable provider. Until a real video provider adapter and its server-side credentials are configured, the UI reports that rendering is unavailable and no MP4 is generated. A test adapter is used only in automated tests. The first milestone keeps jobs in memory, so restarting the API server clears job status.
 
