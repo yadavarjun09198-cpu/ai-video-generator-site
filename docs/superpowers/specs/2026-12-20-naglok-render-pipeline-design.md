@@ -14,7 +14,8 @@ Turn the existing 30-minute Naglok storyboard into a production workflow that ca
 ## Non-goals
 - Do not invent a provider, API key, generated clip, voice track, or MP4.
 - Do not claim a 30-minute MP4 exists until a real provider returns assets and assembly succeeds.
-- Do not place API secrets in localStorage, source code, Vite client variables, or client requests.
+- Do not place provider API secrets in localStorage, source code, Vite client variables, or browser requests.
+- Require a server-only NAGLOK_RENDER_ACCESS_TOKEN before any configured provider can accept render requests; the UI holds the access token in memory only.
 - Do not add payment/credit purchasing or auto-subscribe the user to a provider.
 
 ## Constraints
