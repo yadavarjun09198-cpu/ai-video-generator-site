@@ -50,7 +50,7 @@ test('submits a valid project and returns the real provider job state', async ()
 test('returns a safe error when provider submission fails', async () => {
   const provider = { isConfigured: () => true, async submit() { throw new Error('private credential detail'); }, async getStatus() { return { status: 'failed' }; } };
   await withServer(provider, async (base) => {
-    const response = await fetch(`${base}/api/render-jobs`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(validProject()) });
+    const response = await fetch(`${base}/api/render-jobs`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer test-secret' }, body: JSON.stringify(validProject()) });
     assert.equal(response.status, 502);
     const body = await response.json();
     assert.equal(body.error, 'provider_submission_failed');
