@@ -170,7 +170,7 @@ export default function NaglokStudio() {
           {!providerStatusError && providerConfigured === false && <p className="naglok-render-note">Backend तैयार है, लेकिन अभी कोई वास्तविक AI video provider adapter या API credentials configured नहीं हैं। इसलिए अभी MP4 नहीं बनेगा।</p>}
           {!providerStatusError && providerConfigured && !accessControlConfigured && <p className="naglok-render-note">Provider चालू करने से पहले server पर NAGLOK_RENDER_ACCESS_TOKEN सेट करना ज़रूरी है।</p>}
           {providerConfigured && accessControlConfigured && <label className="naglok-token-field">Render access token<input type="password" autoComplete="off" value={renderAccessToken} onChange={(event) => setRenderAccessToken(event.target.value)} placeholder="Server access token डालें" /></label>}
-          <button type="button" className="naglok-render-button" onClick={startRender} disabled={providerConfigured !== true || !accessControlConfigured || !renderAccessToken.trim() || renderSubmitting}>
+          <button type="button" className="naglok-render-button" onClick={startRender} disabled={providerConfigured !== true || !accessControlConfigured || !renderAccessToken.trim() || renderSubmitting || ['queued', 'processing'].includes(renderJob?.status)}>
             {renderSubmitting ? 'Request भेजी जा रही है…' : 'Start 30-minute render'}
           </button>
           {renderError && <p className="naglok-render-error" role="alert">{renderError}</p>}
