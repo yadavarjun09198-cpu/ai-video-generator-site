@@ -75,7 +75,7 @@ export default function App() {
                 <div className="home-art-figure">✦</div>
                 <div className="home-art-scene-caption"><small>YOUR NEXT MASTERPIECE</small><strong>Beyond imagination.</strong></div>
               </div>
-              <div className="home-art-bottom"><span><i /> CINEMATIC MODE</span><span>16:9 <b>·</b> UHD READY</span></div>
+              <div className="home-art-bottom"><span><i /> CINEMATIC MODE</span><span>16:9 <b>·</b> PREVIEW ONLY</span></div>
             </div>
             <div className="home-float-card home-float-top"><span>✧</span><div><strong>One creative space</strong><small>Ideas to production</small></div></div>
             <div className="home-float-card home-float-bottom"><span>◈</span><div><strong>Make it yours</strong><small>Explore your workflow</small></div></div>
