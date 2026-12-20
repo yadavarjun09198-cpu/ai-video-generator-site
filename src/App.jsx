@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import VideoStudio from './VideoStudio.jsx';
+import NaglokStudio from './NaglokStudio.jsx';
 import EarnCredits from './EarnCredits.jsx';
 import ToolsLibrary from './ToolsLibrary.jsx';
 import './tools-library.css';
@@ -31,6 +32,7 @@ export default function App() {
         <nav className="ar-nav" aria-label="Main navigation">
           <a href="#home" className="ar-nav-active">✧ Generate</a>
           <a href="#ai-video-studio">✿ AI Tools</a>
+          <a href="#naglok-studio">🐍 Naglok</a>
           <a href="#about">▣ About</a>
           <a href="#tools-library">✧ Tools Library</a>
           <a href="#earn-credits">◉ Earn Credits</a>
@@ -65,6 +67,7 @@ export default function App() {
         <AdPlacements format="banner"/>
         <VideoStudio initialMode={selected === 'text' ? 'image' : selected}/>
         <AdPlacements format="native"/>
+        <NaglokStudio/>
         <ToolsLibrary/>
         <EarnCredits/>
       </main>
